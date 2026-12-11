@@ -15,6 +15,9 @@
 
   fonts.fontconfig.enable = true;
 
+  # rofi is not used; stylix's rofi target sets the renamed `programs.rofi.font`
+  stylix.targets.rofi.enable = false;
+
   home.pointerCursor.enable = true;
 
   home.packages = with pkgs; [
