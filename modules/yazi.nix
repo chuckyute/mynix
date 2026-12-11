@@ -16,11 +16,16 @@ in
 {
   home.packages = with pkgs; [
     p7zip
+    mediainfo # used by the mediainfo.yazi previewer below
   ];
 
   programs.yazi = {
     enable = true;
     enableBashIntegration = true;
+
+    plugins = {
+      inherit (pkgs.yaziPlugins) mediainfo;
+    };
 
     settings = {
       mgr = {
@@ -31,6 +36,22 @@ in
       which = {
         sort_by = "key";
       };
+
+      # mediainfo.yazi: preview pane shows the image/cover AND its metadata.
+      # It replaces the built-in image/video previewers (it uses them internally).
+      plugin =
+        let
+          mediaRules = [
+            {
+              mime = "{audio,video,image}/*";
+              run = "mediainfo";
+            }
+          ];
+        in
+        {
+          prepend_preloaders = mediaRules;
+          prepend_previewers = mediaRules;
+        };
 
       opener = {
         edit = [
