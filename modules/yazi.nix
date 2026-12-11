@@ -1,4 +1,18 @@
 { pkgs, ... }:
+let
+  # Zips the given files into archive_<timestamp>.zip in the current directory.
+  # Kept as a script because yazi expands `%` placeholders (e.g. `%s`, `%d`) in
+  # shell commands, which would mangle a `date +%Y...` format written inline.
+  zipSelected = pkgs.writeShellScript "yazi-zip-selected" ''
+    set -eu
+    [ "$#" -gt 0 ] || exit 0
+    files=()
+    for f in "$@"; do
+      files+=("$(${pkgs.coreutils}/bin/realpath --relative-to="$PWD" "$f")")
+    done
+    ${pkgs.zip}/bin/zip -r "archive_$(${pkgs.coreutils}/bin/date +%Y%m%d_%H%M%S).zip" "''${files[@]}"
+  '';
+in
 {
   home.packages = with pkgs; [
     p7zip
@@ -179,7 +193,7 @@
             "c"
             "z"
           ];
-          run = ''shell 'zip -r "archive_$(date +%Y%m%d_%H%M%S).zip" "$@"' --confirm'';
+          run = "shell '${zipSelected} %s'";
           desc = "Zip selected files";
         }
         # Vim-like yank operations
