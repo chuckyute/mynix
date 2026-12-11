@@ -9,7 +9,7 @@
     enableBashIntegration = true;
 
     settings = {
-      manager = {
+      mgr = {
         show_hidden = true;
         title_format = "yazi";
       };
@@ -63,7 +63,7 @@
     };
 
     keymap = {
-      manager.keymap = [
+      mgr.keymap = [
         {
           on = [ "j" ];
           run = "arrow next";
@@ -204,8 +204,8 @@
             "y"
             "d"
           ];
-          run = "copy dirname";
-          desc = "Copy directory name";
+          run = "copy dirpath";
+          desc = "Copy directory path";
         }
         {
           on = [
